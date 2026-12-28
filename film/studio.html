@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Acorn Toon Studio</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#2a1247;--pap:#fff8ec;--sun:#ffd23f;--red:#ff6b57;--sky:#5fd0ff}
+*{box-sizing:border-box}html,body{margin:0;background:#1f1140;color:var(--pap);font:15px/1.45 "Nunito","Segoe UI",system-ui,sans-serif}
+main{max-width:1320px;margin:0 auto;padding:18px 20px 40px}h1{font-size:19px;margin:0 0 12px;display:flex;gap:12px;align-items:baseline}h1 small{font-weight:400;opacity:.7}
+#stage{position:relative;background:#120a26;border-radius:14px;overflow:hidden}#view{display:block;width:100%;height:auto}
+.bar{display:flex;gap:10px;align-items:center;margin:12px 0;flex-wrap:wrap}button{font:inherit;font-weight:700;color:var(--ink);background:var(--sun);border:0;border-radius:10px;padding:9px 15px;cursor:pointer}button.b{background:var(--pap)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}input[type=range]{flex:1;min-width:200px;accent-color:var(--sun)}#time{font-variant-numeric:tabular-nums;min-width:120px}
+#beats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:14px}.beat{background:#2d1a5a;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid transparent;text-align:left;color:inherit;padding:0;font-weight:400}.beat.on{border-color:var(--sun)}.beat canvas{width:100%;display:block;background:#120a26;aspect-ratio:16/9}.beat p{margin:0;padding:7px 9px 9px;font-size:13px}.beat b{color:var(--sun)}
+#copy{margin:0 0 8px}#msg{white-space:pre-wrap;max-height:420px;overflow:auto;margin:10px 0;min-height:1.4em}#msg.bad{color:#ffb4a8}details{margin-top:18px}textarea{width:100%;height:320px;background:#150b2c;color:#ffeccb;border:1px solid #57409a;border-radius:10px;padding:12px;font:13px/1.5 Consolas,Menlo,monospace}body.drag #stage{outline:4px dashed var(--sun)}
+</style></head><body><main>
+<h1><span id="name">Acorn Toon Studio</span><small id="info"></small></h1>
+<div id="stage"><canvas id="view" width="64" height="36"></canvas></div>
+<div class="bar"><button id="play">Play</button><input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="Time"><span id="time">0.00</span></div>
+<div class="bar"><button id="save">Save film (MP4)</button><label>Part <select id="part"></select></label><button class="b" id="still">Save this picture</button><button class="b" id="board">Storyboard</button><button class="b" id="check">Check</button><button class="b" id="lines">Voice list</button><label>Size <select id="size"><option>1280x720</option><option selected>1920x1080</option><option>3840x2160</option></select></label><label>Moments per frame <select id="n"><option>1</option><option>4</option><option selected>8</option><option>16</option></select></label></div>
+<div id="msg" role="status">Loading...</div>
+<button class="b" id="copy" hidden>Copy this text for the AI</button>
+<div id="beats"></div>
+<details open><summary>Story text: paste what the AI wrote here, then press "Use this story"</summary><p><textarea id="text" spellcheck="false" aria-label="Story text"></textarea></p><button id="use">Use this story</button></details>
+</main>
+<script src="core.js"></script><script src="paint.js"></script><script src="engine.js"></script><script src="face.js"></script><script src="people.js"></script><script src="animals.js"></script><script src="props.js"></script><script src="kit.js"></script><script src="places.js"></script>
+<script src="places2.js"></script><script src="moves.js"></script><script src="director.js"></script><script src="sound.js"></script><script src="record.js"></script><script src="player.js"></script>
+</body></html>

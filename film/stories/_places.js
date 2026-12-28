@@ -1,0 +1,6 @@
+/* one picture of every place: python make.py board stories/_places.js */
+(() => {
+  const L = [['kitchen'], ['kitchen', {time: 'night'}], ['livingroom'], ['bedroom'], ['bedroom', {time: 'night'}], ['hallway'], ['bathroom'], ['classroom'], ['hospital'], ['shop'], ['street'], ['street', {season: 'snow'}], ['street', {time: 'dusk'}], ['street', {time: 'night'}], ['forest'], ['forest', {season: 'autumn'}], ['forest', {season: 'snow'}], ['meadow'], ['bridge'], ['stadium'], ['stadium', {time: 'day'}], ['bus'], ['bus', {time: 'night'}], ['stage'], ['stage', {color: '#7c5cff'}]];
+  film({title: 'places', size: [1280, 720], fps: 24, captions: false, cast: {mia: {name: 'Mia', age: 9, hair: {style: 'ponytail', color: '#7a3f2a'}, top: {kind: 'tee', color: '#ffd23f'}, bottom: {kind: 'jeans', color: '#4f7fe0'}}},
+    scenes: L.map(([p, set], i) => ({name: p + (set ? ' ' + Object.values(set)[0] : ''), place: p, set: set || {}, put: {mia: 'middle face camera feel happy'}, beats: [{d: 1.2, cam: {on: 'middle', size: 'wide', tall: ['street', 'forest', 'meadow', 'bridge', 'stadium'].includes(p) ? 5.5 : 3.0, y: ['street', 'forest', 'meadow', 'bridge', 'stadium'].includes(p) ? 1.7 : 1.15, from: 'south', up: 6, lens: 'wide'}, do: {mia: '0.2 wave'}}]}))});
+})();
